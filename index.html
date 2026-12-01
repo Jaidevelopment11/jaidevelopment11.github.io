@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen check</title>
+<style>
+  :root{
+    --ink:#0e1b1e; --paper:#f6f4ef; --teal:#0f7d78; --plum:#6a2c5a;
+    --line:rgba(14,27,30,.14); --ok:#12855f; --no:#a3231f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{padding:18px 20px 40px}
+  h1{font-size:clamp(26px,4.2vw,42px);margin:0 0 4px;letter-spacing:-.02em}
+  .sub{font-size:clamp(14px,1.6vw,18px);color:#4a5a5e;margin:0 0 18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .card h2{font-size:clamp(13px,1.4vw,16px);text-transform:uppercase;letter-spacing:.09em;
+    color:#6b7a7e;margin:0 0 10px;font-weight:700}
+  .big{font-size:clamp(22px,2.8vw,34px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(12px,1.35vw,16px);
+    line-height:1.45;word-break:break-word;color:#26363a}
+  .chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;
+    font-size:clamp(13px,1.4vw,17px);border:1px solid var(--line);background:#eef3f2}
+  .chip.ok{background:#e2f4ec;border-color:#bfe3d3;color:var(--ok)}
+  .chip.no{background:#fbe9e8;border-color:#f0c9c6;color:var(--no)}
+  button.tap{
+    display:block;width:100%;padding:22px 16px;border-radius:18px;border:2px solid var(--teal);
+    background:#fff;color:var(--teal);font-size:clamp(20px,2.4vw,30px);font-weight:800;
+    font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:rgba(15,125,120,.2)
+  }
+  button.tap.hit{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:clamp(13px,1.5vw,18px)}
+  .cal .d{color:#7b8a8e;font-size:clamp(11px,1.2vw,13px);text-transform:uppercase;letter-spacing:.06em}
+  .cal .n{padding:8px 0;border-radius:9px;background:#f1f3f1}
+  .cal .n.today{background:var(--plum);color:#fff;font-weight:800}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);
+    font-size:clamp(16px,1.9vw,22px)}
+  .row:last-child{border-bottom:0}
+  .row b{font-weight:700}
+  .code{margin-top:18px;background:var(--ink);color:#e9f6f3;border-radius:14px;padding:16px 18px}
+  .code .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fb5b0;margin-bottom:8px}
+  .code .val{font-family:ui-monospace,Menlo,monospace;font-size:clamp(15px,1.9vw,23px);word-break:break-all;line-height:1.4}
+</style>
+</head>
+<body>
+
+<h1>Screen check</h1>
+<p class="sub">This page only reads what this screen tells it. Nothing is sent anywhere.</p>
+
+<div class="cards">
+
+  <div class="card">
+    <h2>Can this screen open a web page</h2>
+    <div class="big"><span id="okchip" class="chip ok">Yes &mdash; page loaded</span></div>
+    <p class="mono" style="margin:12px 0 0">If you can read this, the browser works.</p>
+  </div>
+
+  <div class="card">
+    <h2>Touch</h2>
+    <div class="big" id="touchbig">&mdash;</div>
+    <p class="mono" id="touchdetail" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>Screen</h2>
+    <div class="big" id="screenbig">&mdash;</div>
+    <p class="mono" id="screendetail" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>Time on this page</h2>
+    <div class="big" id="timer">00:00</div>
+    <p class="mono" style="margin:12px 0 0">Leave it alone and see if the timer keeps going.</p>
+  </div>
+
+</div>
+
+<div class="cards" style="margin-top:14px">
+
+  <div class="card">
+    <h2>Tap test &mdash; hit this</h2>
+    <button class="tap" id="tapbtn">Tap me</button>
+    <p class="mono" id="taplog" style="margin:12px 0 0">Not tapped yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Remembering this page</h2>
+    <div class="big"><span id="memchip" class="chip">&mdash;</span></div>
+    <p class="mono" id="memdetail" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>Readability at a distance</h2>
+    <div class="row"><span>Milk</span><b>2 bottles</b></div>
+    <div class="row"><span>School run</span><b>7:45 am</b></div>
+    <div class="row"><span>Bin day</span><b>Thursday</b></div>
+  </div>
+
+  <div class="card">
+    <h2>Calendar block</h2>
+    <div class="cal">
+      <div class="d">M</div><div class="d">T</div><div class="d">W</div><div class="d">T</div><div class="d">F</div><div class="d">S</div><div class="d">S</div>
+      <div class="n">1</div><div class="n">2</div><div class="n today">3</div><div class="n">4</div><div class="n">5</div><div class="n">6</div><div class="n">7</div>
+      <div class="n">8</div><div class="n">9</div><div class="n">10</div><div class="n">11</div><div class="n">12</div><div class="n">13</div><div class="n">14</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="code">
+  <div class="label">Report code &mdash; send me this</div>
+  <div class="val" id="code">&mdash;</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2>Browser identity</h2>
+  <p class="mono" id="ua">&mdash;</p>
+</div>
+
+<script>
+(function(){
+  var P = { ua: navigator.userAgent, vw: window.innerWidth, vh: window.innerHeight,
+            sw: screen.width, sh: screen.height, dpr: window.devicePixelRatio || 1,
+            touch: navigator.maxTouchPoints || 0, storage: 'no', taps: 0, seconds: 0 };
+
+  document.getElementById('ua').textContent = P.ua;
+
+  // touch
+  var tb = document.getElementById('touchbig'), td = document.getElementById('touchdetail');
+  if (P.touch > 0) { tb.textContent = 'Touch: yes (' + P.touch + ' points)'; td.textContent = 'Pointer: ' + (window.PointerEvent ? 'yes' : 'no') + ' · Touch events: ' + ('ontouchstart' in window ? 'yes' : 'no'); }
+  else { tb.innerHTML = '<span class="chip no">Touch: not reported</span>'; td.textContent = 'Pointer: ' + (window.PointerEvent ? 'yes' : 'no'); }
+
+  // screen
+  document.getElementById('screenbig').textContent = P.vw + ' × ' + P.vh + ' visible';
+  document.getElementById('screendetail').textContent =
+    'Full screen: ' + P.sw + ' × ' + P.sh + ' · pixel ratio ' + P.dpr +
+    ' · fills screen: ' + (P.vh >= P.sh * 0.9 ? 'yes' : 'no, bars/chrome take space');
+
+  // storage
+  try {
+    var prev = localStorage.getItem('probe_seen');
+    if (prev) { P.storage = 'yes'; document.getElementById('memchip').className = 'chip ok';
+      document.getElementById('memchip').textContent = 'This page was opened before';
+      document.getElementById('memdetail').textContent = 'Last visit: ' + prev + ' · bookmarks and staying signed in will work.';
+    } else {
+      localStorage.setItem('probe_seen', new Date().toString());
+      document.getElementById('memchip').textContent = 'First visit';
+      document.getElementById('memdetail').textContent = 'Open this page a second time to prove it remembers.';
+    }
+  } catch(e) {
+    document.getElementById('memchip').className = 'chip no';
+    document.getElementById('memchip').textContent = 'Cannot remember';
+    document.getElementById('memdetail').textContent = 'Storage blocked: ' + e.name;
+  }
+
+  // tap
+  var btn = document.getElementById('tapbtn');
+  btn.addEventListener('click', function(){
+    P.taps++;
+    btn.classList.add('hit');
+    btn.textContent = 'Tapped ' + P.taps + '×';
+    document.getElementById('taplog').textContent = 'Touch input works. Taps: ' + P.taps + ' at ' + new Date().toLocaleTimeString();
+    update();
+  });
+
+  // timer
+  setInterval(function(){
+    P.seconds = Math.round((Date.now() - start) / 1000);
+    var m = Math.floor(P.seconds/60), s = P.seconds%60;
+    document.getElementById('timer').textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    update();
+  }, 1000);
+  var start = Date.now();
+
+  function update(){
+    var bits = [
+      'view ' + P.vw + 'x' + P.vh,
+      'screen ' + P.sw + 'x' + P.sh,
+      'dpr ' + P.dpr,
+      'touch ' + P.touch,
+      'fills ' + (P.vh >= P.sh * 0.9 ? 'yes' : 'no'),
+      'storage ' + P.storage,
+      'taps ' + P.taps,
+      'open ' + P.seconds + 's'
+    ];
+    document.getElementById('code').textContent = bits.join(' | ');
+  }
+  update();
+})();
+</script>
+</body>
+</html>
